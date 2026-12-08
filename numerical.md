@@ -20,7 +20,7 @@ Explicit Euler: x_next = x + h g(t,x). RK4: k1=g(t,x), k2=g(t+h/2,x+h k1/2), k3=
 
 ![Charging curves](figures/rc_charging.png)
 
-Capacitor voltage (V) versus time (s) for explicit Euler, RK4 and the exact analytical solution using h = 0.2 s. The voltage approaches the 10 V source voltage. RK4 closely follows the exact solution, while Euler slightly overestimates the capacitor voltage during charging.
+Capacitor voltage (V) versus time (s) for a series RC charging circuit, comparing Euler, RK4 and the analytical solution using h = 0.2 s. The voltage approaches the 10 V supply voltage. RK4 agrees more closely with the analytical solution than Euler.
 
 ![Error versus step size](figures/rc_error.png)
 
