@@ -1,0 +1,2 @@
+# Dataset
+Combined Cycle Power Plant, UCI Machine Learning Repository, Tüfekci and Kaya. DOI: https://doi.org/10.24432/C5002N. License: CC BY 4.0. Download: https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant. Use the original course ccpp.csv row order (9,568 rows). Features: AT (°C), V (cm Hg), AP (mbar), RH (%). Target: PE (MW). Training: first 7,654 rows; test: last 1,914 rows. Retain duplicate rows as in Week 9. The numerical RC model does not require this dataset.
