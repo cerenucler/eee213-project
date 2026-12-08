@@ -32,4 +32,15 @@ Exact analytical solution at 5 s: 9.932620530009 V. At h=0.025 s the differences
 # 6. Interpretation
 At five time constants the capacitor reaches 99.33% of the supply voltage. The charging current decreases over time. Capacitor leakage is neglected; real leakage can lower steady-state voltage.
 
-Sources: EEE213 Week 6 and Week 11 course notes; Week 9 RC charging script. AI assistance: ChatGPT helped extend the script, prepare the page and check calculations; the student must review and reproduce the results before submission.
+Sources: EEE213 Week 6 and Week 11 course notes;
+Week 9 RC charging script.
+
+AI assistance: ChatGPT helped extend the script,
+prepare the page and explain the calculations.
+The numerical script was executed locally, and
+the results were checked against the analytical
+solution and expected convergence orders.
+
+[Back to Home](index.html)
+
+[Code and Reproducibility](code.md)
