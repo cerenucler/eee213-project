@@ -1,0 +1,14 @@
+title: EEE213 Scientific Programming
+description: Scientific computing, numerical methods and machine learning
+url: "https://cerenucler.github.io"
+baseurl: "/eee213-project"
+markdown: kramdown
+highlighter: rouge
+lang: en
+
+exclude:
+  - .venv
+  - venv
+  - __pycache__
+  - Gemfile
+  - Gemfile.lock

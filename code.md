@@ -1,72 +1,196 @@
 ---
-title: Code and Reproducibility
+layout: default
+title: Code and Sources
+permalink: /code.html
 ---
 
-# Code and Reproducibility
+# Code, Reproducibility and Sources
 
-## Week 11 — Numerical Problem
+## Public repository
 
-Method No. 8: RC Charging Circuit.
+[EEE213 Scientific Programming repository](https://github.com/cerenucler/eee213-project)
 
-Explicit Euler and fourth-order Runge-Kutta
-methods are compared with the analytical solution.
+The repository contains the final project scripts,
+datasets, figures, recorded results and archived
+coursework.
 
-### Source Code
+## Software environment
 
-[Permanent link to numerical.py](https://github.com/cerenucler/eee213-project/blob/15e9e5a049b41090c95df6faad2c78e356b1f3bc/code/numerical.py)
+| Software | Version |
+|---|---|
+| Python | 3.9.6 |
+| NumPy | 2.0.2 |
+| pandas | 2.3.3 |
+| Matplotlib | 3.9.4 |
+| scikit-learn | 1.6.1 |
+| SciPy | 1.13.1 |
 
-[Console output](numerical_output.txt)
-
-[Numerical results](numerical.md)
+All installed dependency versions are recorded in
+[requirements.txt](requirements.txt).
 
 ## Installation
 
-Run from the repository root:
+Run the following commands from the repository root.
 
-    python -m pip install -r requirements.txt
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+```
 
-## Run Command
+## Reproduction commands
 
-    python code/numerical.py
+To reproduce all final project calculations with one command,
+activate the Python environment and run:
 
-## Software Versions
+    bash run_all.sh
 
-- Python 3.9.6
-- NumPy 2.0.2
-- Matplotlib 3.9.4
+[Complete reproduction script](run_all.sh).
 
-[Full package requirements](requirements.txt)
 
-## Previous Machine Learning Work
+Run the scripts in the following order:
 
-[Week 9 Random Forest](lab/random_forest.py)
+```bash
+python code/numerical.py
+python code/data_audit.py
+python code/model.py
+python code/verify_linear.py
+python code/final_evaluation.py
+python code/diagnostics.py
+```
 
-[Week 10 Random Forest](lab/w10_random_forest.py)
+The model selection stage must precede final test
+evaluation. Final evaluation must precede diagnostics
+because the residual analysis reuses saved predictions.
 
-[Week 10 output](lab/w10_output.txt)
+## Python scripts and recorded outputs
 
-## Sources
+| Script | Purpose | Recorded output |
+|---|---|---|
+| [numerical.py](code/numerical.py) | RC solution and convergence | [Output](results/numerical_output.txt) |
+| [data_audit.py](code/data_audit.py) | Data quality, EDA and baseline | [Output](results/data_audit_output.txt) |
+| [model.py](code/model.py) | Model training and grid search | [Output](results/model_cv_output.txt) |
+| [verify_linear.py](code/verify_linear.py) | Independent prediction verification | [Output](results/linear_verification.txt) |
+| [final_evaluation.py](code/final_evaluation.py) | Locked model test evaluation | [Output](results/final_test_output.txt) |
+| [diagnostics.py](code/diagnostics.py) | Learning curve, residuals and importance | [Output](results/diagnostics_output.txt) |
 
-- EEE213 Week 6 course notes.
-- EEE213 Week 9 course notes.
-- EEE213 Week 10 course notes.
-- EEE213 Week 11 course notes.
-- NumPy: https://numpy.org/doc/
-- Matplotlib: https://matplotlib.org/stable/
-- Scikit-learn: https://scikit-learn.org/
-- CCPP dataset: https://doi.org/10.24432/C5002N
+## Reproduction checkpoints
 
-## AI Use Statement
+| Script | Expected result |
+|---|---|
+| numerical.py | Exact at 5 s: 9.932620530009 V |
+| data_audit.py | Dummy CV MAE: 0.7125 +/- 0.0631 km/kWh |
+| model.py | Random Forest CV MAE: 0.2603 +/- 0.0163 km/kWh |
+| verify_linear.py | PASS: Independent predictions agree |
+| final_evaluation.py | Random Forest test MAE: 0.2736 km/kWh |
+| diagnostics.py | Validation MAE reduction: 32.07% |
 
-ChatGPT assisted with code development,
-mathematical explanations, step-size analysis,
-figures, documentation and report drafting.
+## Randomness and evaluation
 
-The numerical script was executed locally.
-The results were compared with the analytical
-solution and expected convergence orders.
-Software versions and output files were checked.
+Random seed 42 is used for GroupShuffleSplit
+and Random Forest Regression.
 
-[Previous detailed code page](code-statement.html)
+GroupKFold is used without shuffling.
+Learning curve group sampling and permutation
+importance use fold-dependent seeds derived
+from 42.
 
-[Back to Home](index.html)
+All model selection decisions are based on
+training-partition cross-validation.
+
+The held-out test set is evaluated after model
+settings are locked.
+
+## Result files
+
+- [Cross-validation results](results/cv_results.csv)
+- [Grid search results](results/grid_search_results.csv)
+- [Selected hyperparameters](results/selected_parameters.json)
+- [Search refinement comparison](results/search_comparison.csv)
+- [Final test results](results/final_results.csv)
+- [Test predictions](results/test_predictions.csv)
+- [Learning curve](results/learning_curve.csv)
+- [Residual statistics](results/residual_bands.csv)
+- [Permutation importance](results/permutation_importance.csv)
+
+## Dataset documentation
+
+- [Final EV dataset documentation](data/README.html)
+- [Final EV dataset CSV](data/ev_energy_efficiency.csv)
+- [Earlier power-plant dataset](ccpp.csv)
+- [Archived power-plant documentation](https://github.com/cerenucler/eee213-project/blob/main/archive/week11/data/README.md)
+
+The earlier CCPP dataset is preserved for coursework.
+It is not used to train the final EV models.
+
+## Fresh-clone verification
+
+The project scripts have been executed in the
+local development environment.
+
+The final fresh-clone verification is pending
+publication of the completed repository.
+
+## References
+
+[1] ahmeduzaki, "EV Energy Efficiency Dataset,"
+Kaggle. [Online]. Available:
+https://www.kaggle.com/datasets/ahmeduzaki/ev-energy-efficiency-dataset.
+Accessed: Dec. 15, 2026.
+
+[2] Natural Resources Canada, "Fuel consumption
+ratings," Government of Canada, Open Government
+Portal. [Online]. Available:
+https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/026e45b4-eb63-451f-b34f-d9308ea3a3d9.
+
+[3] Creative Commons, "Attribution 4.0 International."
+[Online]. Available:
+https://creativecommons.org/licenses/by/4.0/.
+
+[4] Government of Canada, "Open Government
+Licence - Canada." [Online]. Available:
+https://open.canada.ca/en/open-government-licence-canada/.
+
+[5] I. Akdağ, "EEE213 Scientific Programming:
+Week 11 - The Project Site and the Numerical Problem,"
+İzmir Kâtip Çelebi University, course handout, 2026.
+[Online]. Available:
+https://ders.akdag.dev/handouts/EEE213/w11.html.
+
+[6] I. Akdağ, "EEE213 Scientific Programming:
+Week 10 - Generalisation, Validation and Evaluation,"
+course handout, 2026.
+[Online]. Available:
+https://ders.akdag.dev/handouts/EEE213/w10.html.
+
+[7] I. Akdağ, "EEE213 Scientific Programming:
+Week 14 - Writing the Results and Preparing the Defence,"
+course handout, 2026.
+[Online]. Available:
+https://ders.akdag.dev/handouts/EEE213/w14.html.
+
+## Additional technical documentation
+
+- [NumPy documentation](https://numpy.org/doc/)
+- [pandas documentation](https://pandas.pydata.org/docs/)
+- [Matplotlib documentation](https://matplotlib.org/stable/)
+- [scikit-learn documentation](https://scikit-learn.org/1.6/)
+- [GitHub Pages documentation](https://docs.github.com/en/pages)
+
+## AI-use statement
+
+ChatGPT by OpenAI was used during project development,
+including dataset exploration, Python code generation,
+debugging, interpretation of numerical and machine
+learning results, English scientific writing and
+website design. The final development session included
+15 December 2026. I executed the scripts locally,
+inspected the console outputs and figures, checked
+data separation, and verified numerical predictions
+against analytical or independently computed results.
+Reported experimental values were taken from the
+recorded program outputs. AI assistance is disclosed
+rather than presented as unaided work. Model settings
+were selected using training cross-validation before
+the final test evaluation.

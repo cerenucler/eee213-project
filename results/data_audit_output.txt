@@ -1,0 +1,100 @@
+=== DATA QUALITY ===
+Rows: 1197
+Columns: 7
+
+Data types:
+Model year                      int64
+Make                           object
+Model                          object
+Vehicle class                  object
+Motor (kW)                      int64
+Recharge time (h)             float64
+Energy Efficiency (km/kWh)    float64
+dtype: object
+
+Missing values:
+Model year                    0
+Make                          0
+Model                         0
+Vehicle class                 0
+Motor (kW)                    0
+Recharge time (h)             0
+Energy Efficiency (km/kWh)    0
+dtype: int64
+
+Duplicates before cleaning: 0
+Make whitespace corrections: 14
+Model whitespace corrections: 11
+Vehicle class whitespace corrections: 0
+Duplicates after cleaning: 0
+
+=== DATA CARD ===
+Model years: 2012 - 2026
+Unique makes: 35
+Vehicle classes: 12
+Total vehicle groups: 582
+
+=== TRAINING AND TEST SPLIT ===
+Training rows: 952
+Test rows: 245
+Training groups: 465
+Test groups: 117
+Shared groups: 0
+Random seed: 42
+
+=== TRAINING DATA EDA ===
+       Model year  Motor (kW)  Recharge time (h)  Energy Efficiency (km/kWh)
+count    952.0000    952.0000           952.0000                    952.0000
+mean    2023.2027    337.2069            10.5020                      4.4959
+std        2.8635    151.7822             2.7026                      0.8596
+min     2012.0000     35.0000             3.0000                      2.2422
+25%     2022.0000    225.0000             8.4000                      3.8023
+50%     2024.0000    318.0000            10.1000                      4.4444
+75%     2025.0000    418.0000            12.0000                      5.1020
+max     2026.0000    930.0000            18.6000                      6.9444
+
+Pearson correlations:
+Model year          -0.304485
+Motor (kW)          -0.464565
+Recharge time (h)   -0.497896
+Name: Energy Efficiency (km/kWh), dtype: float64
+
+Vehicle class counts:
+Vehicle class
+Sport utility vehicle: Standard    248
+Sport utility vehicle: Small       196
+Full-size                          122
+Mid-size                           110
+Pickup truck: Standard              98
+Compact                             74
+Station wagon: Small                45
+Subcompact                          41
+Two-seater                          11
+Station wagon: Mid-size              4
+Minivan                              3
+Name: count, dtype: int64
+
+=== CROSS-VALIDATION ===
+Fold 1: train=761, validation=191, shared groups=0
+Fold 2: train=761, validation=191, shared groups=0
+Fold 3: train=762, validation=190, shared groups=0
+Fold 4: train=762, validation=190, shared groups=0
+Fold 5: train=762, validation=190, shared groups=0
+
+=== DUMMY BASELINE ===
+Fold 1 MAE: 0.8044 km/kWh
+Fold 2 MAE: 0.7194 km/kWh
+Fold 3 MAE: 0.7113 km/kWh
+Fold 4 MAE: 0.7001 km/kWh
+Fold 5 MAE: 0.6272 km/kWh
+Dummy baseline CV MAE: 0.7125 +/- 0.0631 km/kWh
+Final test set has NOT been evaluated.
+
+Saved 2 training-only EDA figures.
+
+=== SOFTWARE VERSIONS ===
+Python: 3.9.6
+NumPy: 2.0.2
+pandas: 2.3.3
+scikit-learn: 1.6.1
+Matplotlib: 3.9.4

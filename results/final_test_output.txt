@@ -1,0 +1,94 @@
+=== DATA QUALITY ===
+Rows: 1197
+Columns: 7
+
+Data types:
+Model year                      int64
+Make                           object
+Model                          object
+Vehicle class                  object
+Motor (kW)                      int64
+Recharge time (h)             float64
+Energy Efficiency (km/kWh)    float64
+dtype: object
+
+Missing values:
+Model year                    0
+Make                          0
+Model                         0
+Vehicle class                 0
+Motor (kW)                    0
+Recharge time (h)             0
+Energy Efficiency (km/kWh)    0
+dtype: int64
+
+Duplicates before cleaning: 0
+Make whitespace corrections: 14
+Model whitespace corrections: 11
+Vehicle class whitespace corrections: 0
+Duplicates after cleaning: 0
+
+=== LOCKED MODEL SELECTION ===
+Selected model: Random Forest
+Selection criterion: lowest CV MAE
+Training rows: 952
+Test rows: 245
+Seed: 42
+
+Fitting: Dummy
+Locked parameters: {}
+
+Fitting: Linear Regression
+Locked parameters: {}
+
+Fitting: Random Forest
+Locked parameters: {'model__max_depth': 16, 'model__max_features': 0.5, 'model__min_samples_leaf': 1, 'model__n_estimators': 400}
+
+Fitting: KNN
+Locked parameters: {'model__n_neighbors': 3, 'model__p': 1, 'model__weights': 'uniform'}
+
+=== FINAL TEST RESULTS ===
+
+Model: Dummy
+Test MAE: 0.6892 km/kWh
+Test R2: -0.0622
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 1] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 1] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+Linear test prediction check: PASS
+
+Model: Linear Regression
+Test MAE: 0.3421 km/kWh
+Test R2: 0.7058
+
+Model: Random Forest
+Test MAE: 0.2736 km/kWh
+Test R2: 0.7819
+
+Model: KNN
+Test MAE: 0.3084 km/kWh
+Test R2: 0.7040
+
+=== COMPLETE MODEL COMPARISON ===
+            Model  CV_MAE  CV_SD   CV_R2  Test_MAE  Test_R2  Test_MAE_reduction_pct
+    Random Forest  0.2603 0.0163  0.8378    0.2736   0.7819                 60.3026
+              KNN  0.2768 0.0118  0.7990    0.3084   0.7040                 55.2562
+Linear Regression  0.3159 0.0262  0.7710    0.3421   0.7058                 50.3680
+            Dummy  0.7125 0.0631 -0.0073    0.6892  -0.0622                  0.0000
+
+Selected model remains: Random Forest
+
+Saved:
+results/final_results.csv
+results/test_predictions.csv
+figures/ev_model_comparison.png
+
+Final test evaluation completed.
+No model was selected using test scores.

@@ -1,0 +1,83 @@
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 1] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 1] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: divide by zero encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: overflow encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/linear_model/_base.py:279: RuntimeWarning: invalid value encountered in matmul
+  return X @ coef_ + self.intercept_
+/Users/ceren/Downloads/eee213-final-work/.venv/lib/python3.9/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+=== DATA QUALITY ===
+Rows: 1197
+Columns: 7
+
+Data types:
+Model year                      int64
+Make                           object
+Model                          object
+Vehicle class                  object
+Motor (kW)                      int64
+Recharge time (h)             float64
+Energy Efficiency (km/kWh)    float64
+dtype: object
+
+Missing values:
+Model year                    0
+Make                          0
+Model                         0
+Vehicle class                 0
+Motor (kW)                    0
+Recharge time (h)             0
+Energy Efficiency (km/kWh)    0
+dtype: int64
+
+Duplicates before cleaning: 0
+Make whitespace corrections: 14
+Model whitespace corrections: 11
+Vehicle class whitespace corrections: 0
+Duplicates after cleaning: 0
+
+=== LINEAR REGRESSION VERIFICATION ===
+Fold 1: MAE=0.2986 km/kWh | Max difference=8.882e-16 km/kWh
+Fold 2: MAE=0.3449 km/kWh | Max difference=8.882e-16 km/kWh
+Fold 3: MAE=0.2852 km/kWh | Max difference=8.882e-16 km/kWh
+Fold 4: MAE=0.3097 km/kWh | Max difference=8.882e-16 km/kWh
+Fold 5: MAE=0.3409 km/kWh | Max difference=8.882e-16 km/kWh
+
+Verified CV MAE: 0.3159 +/- 0.0262 km/kWh
+PASS: All predictions are finite.
+PASS: Independent predictions agree.
+Final test set has NOT been evaluated.

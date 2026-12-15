@@ -1,0 +1,27 @@
+Training rows: 7654 | Test rows: 1914
+Folds: 5 | Seed: 42 | Preprocessing: none
+Grid: {'n_estimators': [50, 100, 200], 'max_features': [1, 2, 4], 'max_depth': [10, None]}
+Validation {'max_depth': 10, 'max_features': 1, 'n_estimators': 50}: 2.8553 +/- 0.0264 MW
+Validation {'max_depth': 10, 'max_features': 1, 'n_estimators': 100}: 2.8376 +/- 0.0229 MW
+Validation {'max_depth': 10, 'max_features': 1, 'n_estimators': 200}: 2.8241 +/- 0.0186 MW
+Validation {'max_depth': 10, 'max_features': 2, 'n_estimators': 50}: 2.6248 +/- 0.0217 MW
+Validation {'max_depth': 10, 'max_features': 2, 'n_estimators': 100}: 2.6148 +/- 0.0221 MW
+Validation {'max_depth': 10, 'max_features': 2, 'n_estimators': 200}: 2.6084 +/- 0.0261 MW
+Validation {'max_depth': 10, 'max_features': 4, 'n_estimators': 50}: 2.6647 +/- 0.0513 MW
+Validation {'max_depth': 10, 'max_features': 4, 'n_estimators': 100}: 2.6609 +/- 0.0432 MW
+Validation {'max_depth': 10, 'max_features': 4, 'n_estimators': 200}: 2.6564 +/- 0.0404 MW
+Validation {'max_depth': None, 'max_features': 1, 'n_estimators': 50}: 2.5147 +/- 0.0325 MW
+Validation {'max_depth': None, 'max_features': 1, 'n_estimators': 100}: 2.4827 +/- 0.0334 MW
+Validation {'max_depth': None, 'max_features': 1, 'n_estimators': 200}: 2.4616 +/- 0.0249 MW
+Validation {'max_depth': None, 'max_features': 2, 'n_estimators': 50}: 2.3982 +/- 0.0435 MW
+Validation {'max_depth': None, 'max_features': 2, 'n_estimators': 100}: 2.3802 +/- 0.0426 MW
+Validation {'max_depth': None, 'max_features': 2, 'n_estimators': 200}: 2.3719 +/- 0.0417 MW
+Validation {'max_depth': None, 'max_features': 4, 'n_estimators': 50}: 2.4883 +/- 0.0602 MW
+Validation {'max_depth': None, 'max_features': 4, 'n_estimators': 100}: 2.4764 +/- 0.0497 MW
+Validation {'max_depth': None, 'max_features': 4, 'n_estimators': 200}: 2.4675 +/- 0.0460 MW
+Chosen: {'max_depth': None, 'max_features': 2, 'n_estimators': 200}
+Validation MAE: 2.3719 +/- 0.0417 MW
+Training MAE: 0.8446 MW
+Baseline test MAE: 14.7232 MW
+Test MAE: 2.2777 MW
+Python 3.9.6, NumPy 2.0.2, scikit-learn 1.6.1

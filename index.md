@@ -1,47 +1,175 @@
-# EEE213 — Scientific Programming Project
+---
+layout: default
+title: Home
+permalink: /index.html
+---
 
-**Student:** Ceren Üçler
+<section class="hero">
+  <div class="eyebrow">
+    EEE213 | Scientific Programming
+  </div>
 
-**Department:** Electrical and Electronics Engineering
+  <h1>
+    From Scientific Programming
+    to Engineering Applications
+  </h1>
 
-**Assigned Method:** No. 8
+  <p>
+    A reproducible engineering portfolio combining
+    numerical circuit analysis, machine learning,
+    scientific visualization and model verification.
+  </p>
+
+  <p>
+    Ceren Üçler |
+    Electrical and Electronics Engineering |
+    İzmir Kâtip Çelebi University
+  </p>
+
+  <div class="button-row">
+    <a class="button" href="model.html">
+      Explore EV Research
+    </a>
+    <a class="button secondary" href="coursework.html">
+      Explore Coursework
+    </a>
+    <a class="button secondary"
+       href="https://github.com/cerenucler/eee213-project">
+      GitHub Repository
+    </a>
+  </div>
+</section>
+
+<div class="metrics">
+
+  <div class="metric">
+    <strong>1,197</strong>
+    <span>Electric vehicle records</span>
+  </div>
+
+  <div class="metric">
+    <strong>0.7819</strong>
+    <span>Random Forest test R²</span>
+  </div>
+
+  <div class="metric">
+    <strong>0.2736</strong>
+    <span>Test MAE (km/kWh)</span>
+  </div>
+
+</div>
+
+## Final Term Project
+
+The final project combines a numerical engineering
+problem and a supervised machine learning study,
+supported by reproducible Python code, independent
+checks and quantitative interpretation.
+
+<div class="project-grid">
+
+  <article class="project-card">
+    <span class="tag">Numerical Computing</span>
+    <h3>RC Circuit Charging</h3>
+    <img src="figures/rc_charging.png"
+         alt="Euler, RK4 and analytical RC charging curves">
+    <p>
+      Euler and Runge-Kutta methods,
+      analytical verification and convergence.
+    </p>
+    <a href="numerical.html">
+      Read numerical study
+    </a>
+  </article>
+
+  <article class="project-card">
+    <span class="tag">Machine Learning</span>
+    <h3>Electric Vehicle Energy Efficiency</h3>
+    <img src="figures/ev_model_comparison.png"
+         alt="Validation and test MAE comparison">
+    <p>
+      Group-aware evaluation, Random Forest,
+      model comparison and diagnostics.
+    </p>
+    <a href="model.html">
+      Read machine learning study
+    </a>
+  </article>
+
+</div>
 
 ## Numerical Problem — Abstract
 
-This project investigates the charging behaviour
-of a series RC circuit using explicit Euler and
-fourth-order Runge-Kutta methods.
+The charging behaviour of an ideal series RC circuit
+was investigated using explicit Euler and fourth-order
+Runge-Kutta methods. Numerical results were compared
+with the analytical solution and verified through
+step-size refinement. At 5 s, the analytical capacitor
+voltage was 9.932620530009 V. With a step size of
+0.025 s, RK4 achieved a final absolute error of
+1.11976206e-09 V, compared with 4.14947612e-03 V
+for Euler. The observed convergence rates agreed
+with theoretical expectations. The analysis assumes
+ideal components and does not include leakage,
+temperature effects or component tolerances.
 
-Four step sizes are tested and the results are
-compared with the analytical solution.
-
-At t = 5 s, the analytical capacitor voltage is
-9.932620530009 V. The observed convergence
-orders approach one for Euler and four for RK4.
-
-RK4 provides substantially higher numerical
-accuracy for the same step size.
+[Read the complete numerical study](numerical.html).
 
 ## Machine Learning — Abstract
 
-Random Forest Regression is applied to the
-Combined Cycle Power Plant dataset to predict
-electrical power output.
+This study predicts electric vehicle energy efficiency
+from published technical specifications using
+the EV Energy Efficiency Dataset. A Dummy baseline,
+Linear Regression, Random Forest and K-Nearest
+Neighbors were evaluated using group-aware
+cross-validation. Random Forest was selected by
+its lowest mean validation MAE before test evaluation.
+On 245 held-out records, it achieved a test MAE of
+0.2736 km/kWh and R² of 0.7819, reducing test MAE
+by 60.3026% relative to the baseline.
+Limitations include published rather than individual
+real-world ratings, related vehicle variants and
+remaining model variance.
 
-The dataset contains 9,568 observations.
-Hyperparameters are selected using five-fold
-cross-validation on the training set only.
+[Read the complete machine learning study](model.html).
 
-The recorded Week 10 test MAE is 2.2777 MW,
-compared with a baseline of 14.7232 MW.
+## Coursework and Academic Development
 
-## Project Pages
+The final project integrates the scientific programming
+principles developed throughout EEE213.
 
-- [Numerical Problem](numerical.md)
-- [Data and Model](model.md)
-- [Presentations](presentation.md)
-- [Code and Reproducibility](code.md)
+Earlier power-plant regression experiments, method
+presentations and numerical exercises are preserved
+separately from the final electric vehicle study.
 
-## Repository
+[Explore previous coursework](coursework.html).
 
-[GitHub Repository](https://github.com/cerenucler/eee213-project)
+## Project Resources
+
+<div class="project-grid">
+
+  <article class="project-card">
+    <span class="tag">Communication</span>
+    <h3>Presentations</h3>
+    <p>
+      Previous Random Forest presentations
+      and final project presentation.
+    </p>
+    <a href="presentation.html">
+      View presentations
+    </a>
+  </article>
+
+  <article class="project-card">
+    <span class="tag">Reproducibility</span>
+    <h3>Code & Sources</h3>
+    <p>
+      Python scripts, run commands, references,
+      dataset documentation and AI-use statement.
+    </p>
+    <a href="code.html">
+      View technical resources
+    </a>
+  </article>
+
+</div>

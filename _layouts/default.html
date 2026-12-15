@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>{{ page.title }} | Ceren Üçler</title>
+
+  <meta name="description"
+        content="{{ site.description }}">
+
+  <link rel="stylesheet"
+        href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+
+    <a class="brand"
+       href="{{ '/' | relative_url }}">
+      <strong>CEREN ÜÇLER</strong>
+      <span>Electrical & Electronics Engineering</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+      <a href="{{ '/' | relative_url }}">
+        Home
+      </a>
+
+      <a href="{{ '/numerical.html' | relative_url }}">
+        Numerical
+      </a>
+
+      <a href="{{ '/model.html' | relative_url }}">
+        Machine Learning
+      </a>
+
+      <a href="{{ '/coursework.html' | relative_url }}">
+        Coursework
+      </a>
+
+      <a href="{{ '/presentation.html' | relative_url }}">
+        Presentations
+      </a>
+
+      <a href="{{ '/code.html' | relative_url }}">
+        Code & Sources
+      </a>
+
+    </nav>
+
+  </div>
+</header>
+
+<main class="container">
+  {{ content }}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <strong>Ceren Üçler</strong>
+
+    <p>
+      EEE213 Scientific Programming<br>
+      Department of Electrical and Electronics Engineering<br>
+      İzmir Kâtip Çelebi University
+    </p>
+
+    <a href="https://github.com/cerenucler/eee213-project">
+      View GitHub Repository
+    </a>
+
+  </div>
+</footer>
+
+</body>
+</html>

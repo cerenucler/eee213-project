@@ -1,21 +1,52 @@
-# EEE213 Project Presentations
+---
+layout: default
+title: Presentations
+permalink: /presentation.html
+---
 
-[Back to Home](index.html)
+# Presentations
 
-## Week 09 — Random Forest Regression
+## Previous coursework presentations
 
-[Download Week 09 Presentation](random-forest-presentation.pptx)
+### Week 9 — Random Forest Regression
 
-## Week 10 — Random Forest Regression
+Introduction to the assigned machine learning
+method and its application to power-plant data.
 
-Method No. 8
+[Download the Random Forest presentation](random-forest-presentation.pptx)
 
-The presentation covers Random Forest Regression,
-hyperparameter selection, five-fold cross-validation,
-and final test-set evaluation.
+### Week 10 — Validation and Hyperparameter Selection
 
-[Download Week 10 Presentation](w10-random-forest-presentation.pptx)
+Random Forest model evaluation, cross-validation,
+hyperparameter optimization and comparison with
+reference methods.
 
-## Presentation Website
+[Download the Week 10 presentation](w10-random-forest-presentation.pptx)
 
-[View Presentation Page](presentation.html)
+## Final term project
+
+### Scientific Computing and Electric Vehicle Energy Efficiency
+
+The final presentation connects the numerical
+engineering problem and the machine learning study.
+
+Presentation topics:
+
+- RC circuit problem and mathematical derivation
+- Euler and RK4 numerical solutions
+- Analytical verification and convergence
+- EV dataset and data preparation
+- Group-aware model evaluation
+- Random Forest results and limitations
+- Learning curve, residuals and permutation importance
+- Reproducibility and scientific conclusions
+
+The final English presentation video will be
+linked here after recording.
+
+## Supporting resources
+
+- [Numerical study](numerical.html)
+- [Machine learning study](model.html)
+- [Previous coursework](coursework.html)
+- [Code and sources](code.html)

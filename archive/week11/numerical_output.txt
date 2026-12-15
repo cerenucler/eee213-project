@@ -1,0 +1,12 @@
+RC charging: Vs=10 V, R=1000 ohm, C=0.001 F, V0=0 V, tau=1 s, final time=5 s
+h(s) steps Euler(V) Euler error(V) RK4(V) RK4 error(V)
+0.2 25 9.962221068137 2.96005381e-02 9.932615221096 5.30891299e-06
+0.1 50 9.948462247927 1.58417179e-02 9.932620224832 3.05176696e-07
+0.05 100 9.940794707797 8.17417779e-03 9.932620511715 1.82937523e-08
+0.025 200 9.936770006130 4.14947612e-03 9.932620528889 1.11976206e-09
+Exact at 5 s: 9.932620530009 V
+h 0.2 -> 0.1: Euler ratio=1.8685, order=0.9019; RK4 ratio=17.3962, order=4.1207
+h 0.1 -> 0.05: Euler ratio=1.9380, order=0.9546; RK4 ratio=16.6820, order=4.0602
+h 0.05 -> 0.025: Euler ratio=1.9699, order=0.9781; RK4 ratio=16.3372, order=4.0301
+Maximum grid errors at h=0.2 s: Euler=0.40199441 V; RK4=0.00005797 V
+Python 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4
