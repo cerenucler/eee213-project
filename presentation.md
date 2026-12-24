@@ -41,8 +41,13 @@ Presentation topics:
 - Learning curve, residuals and permutation importance
 - Reproducibility and scientific conclusions
 
-The final English presentation video will be
-linked here after recording.
+### Final project presentation video
+
+[Watch the final project presentation on YouTube](https://youtu.be/rr1jL1FMZr0)
+
+The video presents the numerical study, machine learning
+methodology, model evaluation, diagnostics, limitations,
+and reproducibility of the project.
 
 ## Supporting resources
 
