@@ -126,11 +126,12 @@ It is not used to train the final EV models.
 
 ## Fresh-clone verification
 
-The project scripts have been executed in the
-local development environment.
+A fresh-clone verification was successfully completed on
+24 December 2026 using Python 3.9.6 and the pinned dependencies.
 
-The final fresh-clone verification is pending
-publication of the completed repository.
+All final project scripts completed successfully. The numerical
+output, cross-validation results, selected parameters and final
+results matched the committed files.
 
 ## References
 
