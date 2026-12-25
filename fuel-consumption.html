@@ -1,0 +1,91 @@
+---
+layout: default
+title: Vehicle Fuel Consumption
+permalink: /fuel-consumption.html
+---
+<article class="fuel-study">
+<section class="hero">
+<div class="eyebrow">Machine learning · Canada 2000–2022</div>
+<h1>Vehicle fuel consumption</h1>
+<p>How closely can seven vehicle specifications predict combined fuel consumption for unseen make–model groups?</p>
+<p><strong>Random Forest averaged 0.537 L/100 km of absolute error</strong> across 4,224 held-out records. This reduced error by 75.70% compared with predicting the training mean.</p>
+<div class="button-row"><a class="button" href="#results">Model results</a><a class="button secondary" href="#reproduction">Reproduction</a></div>
+</section>
+<h2>From 22,556 records to 3,709 groups</h2>
+<p>The Kaggle file contains 13 columns and no missing values. After normalizing case, whitespace and class separators, I removed one duplicate and excluded 33 N-coded natural gas entries to keep a liquid-fuel scope. The resulting 22,522 configurations cover 52 makes and 17 classes.</p>
+<p>The model uses year, engine displacement, cylinder count, make, vehicle class, transmission and fuel type. The target is combined consumption in L/100 km. Lower values indicate less fuel per distance. I excluded city and highway consumption, combined mpg and emissions because they can reveal the target. Model names only define groups.</p>
+<figure><img src="fuel/figures/distribution.png" alt="Histogram of combined consumption"><figcaption>Figure 1. Training consumption averages 11.01 L/100 km with a standard deviation of 2.91. The training range is 3.6–26.1 L/100 km.</figcaption></figure>
+<figure><img src="fuel/figures/engine.png" alt="Consumption by engine displacement"><figcaption>Figure 2. Larger engines generally consume more fuel (training Pearson r = 0.806). The spread at similar displacements motivates testing multiple predictors.</figcaption></figure>
+<h2>Testing unseen models</h2>
+<p>GroupShuffleSplit held out 20% of groups with seed 42. Training used 18,298 rows in 2,967 groups. Testing used 4,224 rows in 742 groups. No normalized make–model pair crossed the split. All candidates shared five GroupKFold splits inside training.</p>
+<p>Each pipeline learned one-hot categories within its training fold and ignored unknown labels. Linear regression and KNN standardized numeric inputs. The forest used their original scales. The baseline predicts the training mean.</p>
+<p>KNN tested 5 and 15 neighbors with Euclidean distance and uniform or distance weights. The best used 15 and distance weights. Each forest used 100 trees, bootstrap sampling and unrestricted depth. The search varied feature fractions (0.35, 0.70) and minimum leaf sizes (1, 3). The winning settings were 0.35 and 1.</p>
+<h2 id="results">Random Forest had the lowest validation error</h2>
+<p>Mean absolute error (MAE) determined model selection before test evaluation. All errors and sample standard deviations across folds are in L/100 km. R² is dimensionless. Training errors use the full training partition after refitting.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Method</th>
+      <th>Train MAE</th>
+      <th>CV MAE</th>
+      <th>CV SD</th>
+      <th>CV R²</th>
+      <th>Test MAE</th>
+      <th>Test R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Random Forest</td>
+      <td>0.2178</td>
+      <td>0.5342</td>
+      <td>0.0130</td>
+      <td>0.9322</td>
+      <td>0.5368</td>
+      <td>0.9252</td>
+    </tr>
+    <tr>
+      <td>KNN</td>
+      <td>0.1722</td>
+      <td>0.6361</td>
+      <td>0.0080</td>
+      <td>0.9023</td>
+      <td>0.6141</td>
+      <td>0.9096</td>
+    </tr>
+    <tr>
+      <td>Linear Regression</td>
+      <td>0.7974</td>
+      <td>0.8229</td>
+      <td>0.0301</td>
+      <td>0.8631</td>
+      <td>0.8371</td>
+      <td>0.8562</td>
+    </tr>
+    <tr>
+      <td>Dummy</td>
+      <td>2.2643</td>
+      <td>2.2669</td>
+      <td>0.1369</td>
+      <td>-0.0048</td>
+      <td>2.2090</td>
+      <td>-0.0011</td>
+    </tr>
+  </tbody>
+</table></div>
+<figure><img src="fuel/figures/comparison.png" alt="Cross-validation and holdout MAE by model"><figcaption>Figure 3. Forest validation MAE was 0.5342 versus 0.6361 for KNN. Error bars show one sample SD across folds. The held-out test MAE was 0.5368 for the forest.</figcaption></figure>
+<h2>What additional data changed</h2>
+<figure><img src="fuel/figures/learning.png" alt="Grouped training and validation errors by sample size"><figcaption>Figure 4. As training groups increased from 20% to 100% of each training fold, validation MAE fell from 0.7461 to 0.5342 L/100 km. Validation error fell by 28.40%. The band shows one validation SD.</figcaption></figure>
+<p>The remaining gap of 0.3291 L/100 km suggests sensitivity to the training sample. More diverse groups may help.</p>
+<h2>Where the forest missed</h2>
+<figure><img src="fuel/figures/residual.png" alt="Residuals against predicted consumption"><figcaption>Figure 5. Actual minus predicted consumption averaged -0.0250 L/100 km. Predictions exceeded the rating in 2,217 cases. The largest absolute miss was 5.15 L/100 km.</figcaption></figure>
+<h2>Which inputs mattered?</h2>
+<figure><img src="fuel/figures/importance.png" alt="Permutation importance by original feature"><figcaption>Figure 6. Shuffling engine size increased validation MAE most, by 1.2052 L/100 km. Each feature was shuffled ten times per fold. Error bars show one sample standard deviation across folds.</figcaption></figure>
+<p>Correlated inputs can share predictive information. This analysis cannot establish causality. Published Canadian ratings may differ from real driving. Related trims may have different model names. Grouped validation does not test future model years, and the same folds were used to tune and compare candidates. The held-out test gives a separate estimate.</p>
+<h2 id="reproduction">Reproduction and sources</h2>
+<p>The linear model was checked by recomputing predictions from transformed features and fitted coefficients. The maximum observed difference was below 10⁻¹² L/100 km. The diagnostics reuse saved test predictions. A second run in the same environment reproduced the eight CSV tables within an absolute numerical tolerance of 10⁻¹⁰.</p>
+<p><a href="https://github.com/cerenucler/eee213-project/tree/main/fuel">Code, data card and run instructions</a> · <a href="fuel/results/scores.csv">Scores</a> · <a href="fuel/results/search.csv">Search</a> · <a href="fuel/results/diagnostics.txt">Diagnostics</a></p>
+<p>[1] ahmettyilmazz, <a href="https://www.kaggle.com/datasets/ahmettyilmazz/fuel-consumption">Fuel Consumption 2000–2022</a>, Kaggle. Database and contents licences are listed on the data card. All six figures were generated by diagnostics.py from this study.</p>
+<p>[2] Natural Resources Canada, <a href="https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Fuel consumption ratings</a>. Contains information licensed under the Open Government Licence – Canada.</p>
+<p>OpenAI ChatGPT assisted with study design, wrote and ran the analysis scripts, and prepared the figures, interpretation and page from the supplied CSV.</p>
+</article>

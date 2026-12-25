@@ -6,6 +6,8 @@ title: Machine Learning
 
 # Electric Vehicle Energy Efficiency Prediction
 
+[Follow-up study on 22,522 vehicle records — fuel consumption prediction](fuel-consumption.html)
+
 ## 1. Research question
 
 How accurately can the energy efficiency of

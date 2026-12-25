@@ -30,6 +30,7 @@ permalink: /index.html
     <a class="button" href="model.html">
       Explore EV Research
     </a>
+    <a class="button" href="fuel-consumption.html">Explore Fuel Research</a>
     <a class="button secondary" href="coursework.html">
       Explore Coursework
     </a>
@@ -49,12 +50,12 @@ permalink: /index.html
 
   <div class="metric">
     <strong>0.7819</strong>
-    <span>Random Forest test R²</span>
+    <span>EV test R²</span>
   </div>
 
   <div class="metric">
     <strong>0.2736</strong>
-    <span>Test MAE (km/kWh)</span>
+    <span>EV test MAE (km/kWh)</span>
   </div>
 
 </div>
@@ -97,6 +98,16 @@ checks and quantitative interpretation.
   </article>
 
 </div>
+
+<article class="project-card fuel-feature">
+  <div>
+    <span class="tag">Machine Learning · Follow-up study</span>
+    <h3>Vehicle Fuel Consumption</h3>
+    <p>Across 22,522 Canadian vehicle records, three models predicted combined fuel consumption from technical specifications. Random Forest achieved a test MAE of 0.537 L/100 km on unseen make–model groups.</p>
+    <a href="fuel-consumption.html">Read the fuel consumption study</a>
+  </div>
+  <img src="fuel/figures/comparison.png" alt="Random Forest had the lowest validation and test errors among the three models and the baseline">
+</article>
 
 ## Numerical Problem — Abstract
 

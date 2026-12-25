@@ -358,3 +358,39 @@ blockquote {
     font-size: 22px;
   }
 }
+
+.fuel-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.fuel-study figure {
+  margin: 24px 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.fuel-study img {
+  display: block;
+  width: min(100%, 800px);
+  margin: auto;
+}
+
+.fuel-study figcaption {
+  margin: 12px auto 0;
+  max-width: 800px;
+  font-size: 15px;
+}
+
+.fuel-study table {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .fuel-feature { grid-template-columns: 1fr; }
+  .fuel-study figure { padding: 8px; }
+}

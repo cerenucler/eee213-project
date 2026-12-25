@@ -14,6 +14,15 @@ The repository contains the final project scripts,
 datasets, figures, recorded results and archived
 coursework.
 
+## Fuel consumption follow-up
+
+[Read the study](fuel-consumption.html) · [Data card, software versions and commands](https://github.com/cerenucler/eee213-project/tree/main/fuel)
+
+The fuel study uses a separate Python 3.12 environment and the original
+[Kaggle CSV](https://www.kaggle.com/datasets/ahmettyilmazz/fuel-consumption).
+Its runner is `bash fuel/run.sh /absolute/path/to/Fuel_Consumption_2000-2022.csv`.
+The instructions below apply to the original RC and EV studies.
+
 ## Software environment
 
 | Software | Version |
@@ -195,3 +204,8 @@ recorded program outputs. AI assistance is disclosed
 rather than presented as unaided work. Model settings
 were selected using training cross-validation before
 the final test evaluation.
+
+For the fuel consumption extension, OpenAI ChatGPT helped design the analysis,
+wrote and ran the Python scripts, and prepared the figures, interpretation and
+website update. A second run in the same environment reproduced all eight
+CSV tables within an absolute numerical tolerance of 1e-10.

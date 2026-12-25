@@ -1,0 +1,43 @@
+Python 3.12.16 sklearn 1.8.0
+Source (22556, 13) missing 0 exact duplicates 1
+Normalized duplicates 1
+Excluded fuel N 33
+Rows, makes, classes, groups 22522 52 17 3709
+Train and test rows 18298 4224 groups 2967 742
+Training EDA
+               YEAR   ENGINE SIZE     CYLINDERS  COMB (L/100 km)
+count  18298.000000  18298.000000  18298.000000      18298.00000
+mean    2011.659471      3.342764      5.833042         11.00840
+std        6.281230      1.341976      1.812054          2.90799
+min     2000.000000      0.800000      3.000000          3.60000
+25%     2007.000000      2.300000      4.000000          9.00000
+50%     2012.000000      3.000000      6.000000         10.50000
+75%     2017.000000      4.200000      8.000000         12.70000
+max     2022.000000      8.400000     16.000000         26.10000
+YEAR              -0.050495
+ENGINE SIZE        0.805910
+CYLINDERS          0.771767
+COMB (L/100 km)    1.000000
+Name: COMB (L/100 km), dtype: float64
+Dummy {} 2.266877284538783
+Linear check max abs 3.552713678800501e-15
+Linear check max abs 3.552713678800501e-15
+Linear check max abs 3.552713678800501e-15
+Linear check max abs 3.552713678800501e-15
+Linear check max abs 3.552713678800501e-15
+Linear Regression {} 0.8228715990632887
+KNN {'n_neighbors': 5, 'weights': 'uniform'} 0.6991226513858336
+KNN {'n_neighbors': 5, 'weights': 'distance'} 0.6475550151836046
+KNN {'n_neighbors': 15, 'weights': 'uniform'} 0.7420109729683178
+KNN {'n_neighbors': 15, 'weights': 'distance'} 0.6361018765024907
+Random Forest {'n_estimators': 100, 'max_features': 0.35, 'min_samples_leaf': 1} 0.534222330704419
+Random Forest {'n_estimators': 100, 'max_features': 0.35, 'min_samples_leaf': 3} 0.561846693917496
+Random Forest {'n_estimators': 100, 'max_features': 0.7, 'min_samples_leaf': 1} 0.53844148219905
+Random Forest {'n_estimators': 100, 'max_features': 0.7, 'min_samples_leaf': 3} 0.5590554018415287
+Locked by CV Random Forest
+Linear check max abs 3.552713678800501e-15
+            model                                                           settings   cv_mae       sd     cv_r2    fold1    fold2    fold3    fold4    fold5  training_mae  test_mae   test_r2
+            Dummy                                                                 {} 2.266877 0.136857 -0.004848 2.284359 2.382640 2.057081 2.389617 2.220689      2.264349  2.208996 -0.001060
+Linear Regression                                                                 {} 0.822872 0.030091  0.863106 0.781361 0.809981 0.829879 0.863308 0.829829      0.797367  0.837106  0.856155
+              KNN                         {"n_neighbors": 15, "weights": "distance"} 0.636102 0.007987  0.902260 0.628729 0.632259 0.645527 0.630084 0.643911      0.172201  0.614084  0.909623
+    Random Forest {"n_estimators": 100, "max_features": 0.35, "min_samples_leaf": 1} 0.534222 0.013018  0.932239 0.514211 0.530856 0.547339 0.543900 0.534806      0.217756  0.536756  0.925164
