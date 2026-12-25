@@ -28,6 +28,8 @@ Run check.py inside a Git clone after run.sh finishes successfully. It checks ei
 
 ### Repeatability on one computer
 
+Two independent runs on the same Mac using Python 3.12.16 in separate clones (d8acb65 and bbe3bfc) reproduced all eight CSV tables within an absolute tolerance of 1e-10 and zero relative tolerance. The selected model and hyperparameters matched exactly. Both runs gave Random Forest a test MAE of 0.537309 L/100 km and a test R² of 0.925788.
+
 The macOS check of d8acb65 matched split.csv and locked.json. The other seven tables differed from the Linux reference at the strict tolerance. To test repeatability separately, keep the first run and complete a second run in another clean clone using the same software, CSV and training code. From the second clone run the following command with the first run's actual path.
 
 ```bash
