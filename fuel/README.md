@@ -26,6 +26,16 @@ The original Linux run used GroupKFold(5) on training groups. NumPy sorting can 
 
 Run check.py inside a Git clone after run.sh finishes successfully. It checks eight CSV tables against HEAD with an absolute tolerance of 1e-10 and zero relative tolerance, and compares locked.json exactly. A mismatch is reported even when it leaves the model ranking unchanged. Other platform differences, including tree splits and neighbor ties, may still affect predictions. Keep the reference results intact when inspecting differences.
 
+### Repeatability on one computer
+
+The macOS check of d8acb65 matched split.csv and locked.json. The other seven tables differed from the Linux reference at the strict tolerance. To test repeatability separately, keep the first run and complete a second run in another clean clone using the same software, CSV and training code. From the second clone run the following command with the first run's actual path.
+
+```bash
+python fuel/check.py --against /absolute/path/to/first/repo/fuel/results
+```
+
+This compares the two local runs using the same tolerance. A pass here does not imply agreement with the Linux reference. Without --against the checker still uses Git HEAD.
+
 ## Data card and workflow
 
 One row represents a model-year configuration. Uppercase and collapse whitespace, harmonize vehicle class separators and keep the first exact normalized row. Restrict to X, Z, D and E to avoid mixing N-coded gaseous fuel with liquid fuels. One repeated row and 33 N records are removed. Of 22,556 original rows with 13 columns, 22,522 remain across 52 makes and 17 classes. The target is COMB (L/100 km). Inputs are YEAR, ENGINE SIZE (L), CYLINDERS, MAKE, VEHICLE CLASS, TRANSMISSION and FUEL. MODEL only defines groups with MAKE. Exclude city, highway, mpg and emissions to avoid target proxies.

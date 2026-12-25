@@ -1,4 +1,5 @@
-"""Compare the completed run with the committed reference in a Git clone."""
+"""Compare a fuel run with Git HEAD or a separate results directory."""
+import argparse
 import io
 import json
 from pathlib import Path
@@ -11,6 +12,8 @@ tol = 1e-10
 
 
 def reference(name):
+    if previous is not None:
+        return (previous / name).read_bytes()
     return subprocess.check_output(
         ["git", "show", "HEAD:fuel/results/" + name], cwd=root
     )
@@ -35,6 +38,17 @@ def compare(name):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--against", type=Path, metavar="RESULTS_DIR",
+                        help="Compare with a separate previous run instead of Git HEAD")
+    previous = parser.parse_args().against
+    if previous is not None:
+        previous = previous.expanduser().resolve()
+        if not previous.is_dir() or previous.samefile(root / "fuel/results"):
+            parser.error("Supply a distinct previous results directory.")
+        print("Comparing two local runs. Reference directory", previous)
+    else:
+        print("Comparing with the committed reference at HEAD.")
     files = ("split", "scores", "search", "predictions", "curve", "curve_folds",
              "importance", "importance_folds")
     checks = [compare(key + ".csv") for key in files]
