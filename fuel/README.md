@@ -15,9 +15,16 @@ python3.12 -m venv "$HOME/eee213-fuel-env"
 source "$HOME/eee213-fuel-env/bin/activate"
 python -m pip install -r fuel/requirements.txt
 bash fuel/run.sh "$HOME/Downloads/Fuel_Consumption_2000-2022.csv"
+python fuel/check.py
 ```
 
 The runner regenerates results and figures in place. The English report is static. Compare scores.csv, curve.csv and importance.csv with the report before publishing any new run. Numerical rounding and neighbor tie handling may vary by environment. The original run_all.sh still covers the original study.
+
+## Reproducing the validation folds
+
+The original Linux run used GroupKFold(5) on training groups. NumPy sorting can order groups with equal sample counts differently across CPUs. The original Mac run selected the same winner and settings but produced different fold scores. The scripts now replay the original group assignments from cv_groups.csv using PredefinedSplit. The mapping contains training groups only. The script checks its digest and training group coverage before fitting. Seed 42 still controls the independent holdout.
+
+Run check.py inside a Git clone after run.sh finishes successfully. It checks eight CSV tables against HEAD with an absolute tolerance of 1e-10 and zero relative tolerance, and compares locked.json exactly. A mismatch is reported even when it leaves the model ranking unchanged. Other platform differences, including tree splits and neighbor ties, may still affect predictions. Keep the reference results intact when inspecting differences.
 
 ## Data card and workflow
 

@@ -6,7 +6,7 @@ for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.model_selection import GroupShuffleSplit, GroupKFold
+from sklearn.model_selection import GroupShuffleSplit, PredefinedSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -47,7 +47,16 @@ print('Train and test rows',len(a),len(b),'groups',len(set(g[a])),len(set(g[b]))
 train=X.iloc[a]
 Y=y[a]
 G=g[a]
-folds=list(GroupKFold(5).split(train,groups=G))
+# Replay the original GroupKFold(5) assignment. Equal-size groups can
+# change order when NumPy selects a different sorting implementation.
+mapping=base/'cv_groups.csv'
+if hashlib.sha256(mapping.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!='da3b303caa337483e4075c5b23f5e7f05597002e95020e44e4219487dde9ce2a':
+    raise ValueError('Unexpected CV group mapping. Restore fuel/cv_groups.csv.')
+labels=pd.read_csv(mapping).set_index('group',verify_integrity=True)['fold']
+if set(labels.index)!=set(G) or set(labels)!=set(range(1,6)):
+    raise ValueError('Training groups or fold labels do not match the reference.')
+folds=list(PredefinedSplit(labels.loc[G].to_numpy()-1).split())
+print('Validation rows by fold', [len(v) for t,v in folds])
 for t,v in folds:
     assert not set(G[t]) & set(G[v])
 print('Training EDA')
